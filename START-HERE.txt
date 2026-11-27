@@ -1,0 +1,27 @@
+账豆现场演示工具包
+====================
+
+1. 本工具包支持 Windows 10/11 和 macOS 13+，需要 Python 3.12。
+
+macOS 演示前：
+
+   cd 解压后的目录
+   bash setup-macos.command
+   bash start-local.command
+
+Windows 演示前：
+
+   python -m pip install -r server\requirements-local-ocr.txt
+   python -m pip install -r server\requirements-presentation.txt
+
+3. 双击 start-local.cmd。
+4. 电脑浏览器打开 http://127.0.0.1:8765/
+5. iPhone 与电脑连接同一个热点，扫描 tmp\iphone\zhangdou-access-qr.png。
+6. 在“设置 → 恢复备份”导入 presentation\zhangdou-demo-backup.json。
+7. 详细彩排和故障方案请阅读 PRESENTATION.md。
+
+注意：
+- 不要使用现场公共 Wi-Fi 作为唯一的手机与电脑连接方式。
+- 演示电脑需要提前完成安装，不要在现场首次安装依赖。
+- 服务窗口必须保持打开，电脑不要休眠。
+- 必须准备产品录屏作为网络或 OCR 无法使用时的备用方案。

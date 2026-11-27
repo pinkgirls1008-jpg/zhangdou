@@ -1,0 +1,1 @@
+"""Zhangdou OCR gateway package."""

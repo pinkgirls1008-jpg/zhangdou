@@ -1,0 +1,7 @@
+.tools
+.superpowers
+tmp
+vendor/tesseract
+__pycache__
+*.pyc
+*.zip

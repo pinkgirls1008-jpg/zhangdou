@@ -1,0 +1,3 @@
+-r requirements.txt
+playwright==1.57.0
+segno==1.6.6

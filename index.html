@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f4ee">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="账豆">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="账豆：面向香港留学生的本地记账与识别应用。">
+  <title>账豆 / Zhangdou</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="piggyBank" viewBox="0 0 120 100">
+      <ellipse cx="40" cy="30" rx="9" ry="14" transform="rotate(-20 40 30)" fill="#f6aebd"></ellipse>
+      <ellipse cx="80" cy="30" rx="9" ry="14" transform="rotate(20 80 30)" fill="#f6aebd"></ellipse>
+      <ellipse cx="40" cy="31" rx="4.5" ry="8" transform="rotate(-20 40 31)" fill="#e88a9a"></ellipse>
+      <ellipse cx="80" cy="31" rx="4.5" ry="8" transform="rotate(20 80 31)" fill="#e88a9a"></ellipse>
+      <circle cx="60" cy="58" r="36" fill="#f6aebd"></circle>
+      <rect x="51" y="20" width="18" height="5" rx="2.5" fill="#b0556a"></rect>
+      <circle cx="60" cy="10" r="7" fill="#f2c14e"></circle>
+      <circle cx="60" cy="10" r="4" fill="none" stroke="#d9a62e" stroke-width="1.8"></circle>
+      <circle cx="45" cy="48" r="4" fill="#4a2f2f"></circle>
+      <circle cx="75" cy="48" r="4" fill="#4a2f2f"></circle>
+      <circle cx="46.4" cy="46.6" r="1.4" fill="#ffffff"></circle>
+      <circle cx="76.4" cy="46.6" r="1.4" fill="#ffffff"></circle>
+      <circle cx="32" cy="62" r="5" fill="#fbd0d6"></circle>
+      <circle cx="88" cy="62" r="5" fill="#fbd0d6"></circle>
+      <ellipse cx="60" cy="70" rx="20" ry="13" fill="#e88a9a"></ellipse>
+      <ellipse cx="52" cy="69" rx="3" ry="4.5" fill="#b0556a"></ellipse>
+      <ellipse cx="68" cy="69" rx="3" ry="4.5" fill="#b0556a"></ellipse>
+      <path d="M51 87 q9 6 18 0" stroke="#b0556a" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
+    </symbol>
+  </svg>
+
+  <section class="onboarding" id="onboarding" aria-live="polite">
+    <div class="onboarding-card">
+      <div class="brand-lockup brand-lockup-large">
+        <div class="bean-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <p class="brand-kicker">ZHANGDOU</p>
+          <h1 id="onboardingAppName">账豆</h1>
+        </div>
+      </div>
+      <p class="onboarding-tagline" id="onboardingTagline">看清每一笔，也看见自己的消费节奏。</p>
+
+      <div class="onboarding-step" id="languageStep">
+        <h2 id="languageTitle">选择你的语言</h2>
+        <p id="languageHelp">稍后可在设置中随时切换</p>
+        <div class="language-choice-grid">
+          <button class="language-choice" type="button" data-language="zh">
+            <strong>中文</strong><span>简体中文界面</span>
+          </button>
+          <button class="language-choice" type="button" data-language="en">
+            <strong>English</strong><span>English interface</span>
+          </button>
+        </div>
+      </div>
+
+      <form class="onboarding-step" id="setupStep" hidden>
+        <p class="step-count">01 / 01</p>
+        <h2 id="setupTitle">先认识一下你的生活费</h2>
+        <fieldset class="currency-choice">
+          <legend id="currencyLabel">主要使用币种</legend>
+          <label><input type="radio" name="baseCurrency" value="HKD" checked><span>HK$<small id="hkdLabel">港币 HKD</small></span></label>
+          <label><input type="radio" name="baseCurrency" value="CNY"><span>¥<small id="cnyLabel">人民币 CNY</small></span></label>
+        </fieldset>
+        <label class="field-block">
+          <span id="monthlyBudgetLabel">每月总预算</span>
+          <input id="setupBudget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="5000">
+          <small id="monthlyBudgetHelp">可先跳过，之后在设置中修改</small>
+        </label>
+        <div class="onboard-savings">
+          <h3 data-i18n="savingsHasGoal">有没有储蓄目标？</h3>
+          <div class="segmented segmented-two" id="setupSavingsChoice">
+            <button type="button" data-setup-savings="yes" data-i18n="savingsHasGoalYes">有目标</button>
+            <button type="button" class="active" data-setup-savings="no" data-i18n="savingsHasGoalNo">暂时没有</button>
+          </div>
+          <div id="setupSavingsGoalField" hidden>
+            <label class="field-block">
+              <span data-i18n="savingsTarget">目标储蓄金额</span>
+              <input id="savingsTarget" type="number" inputmode="decimal" min="0" step="0.01" placeholder="10000">
+            </label>
+            <label class="field-block">
+              <span data-i18n="savingsGoalName">储蓄目的</span>
+              <input id="savingsGoalName" type="text" maxlength="40" data-i18n-placeholder="savingsGoalPlaceholder" placeholder="例如：买相机">
+            </label>
+          </div>
+        </div>
+        <div class="onboard-savings">
+          <h3 data-i18n="trackImpulseQuestion">需要帮你记录冲动消费吗？</h3>
+          <div class="segmented segmented-two" id="setupImpulseChoice">
+            <button type="button" data-setup-impulse="yes" data-i18n="trackImpulseYes">需要</button>
+            <button type="button" class="active" data-setup-impulse="no" data-i18n="trackImpulseNo">不需要</button>
+          </div>
+          <small data-i18n="trackImpulseHelp">某类消费超标时会提醒你确认</small>
+          <div id="setupRatiosField" hidden>
+            <h3 data-i18n="knowRatiosQuestion">你是否清楚自己每类消费该花多少比例？</h3>
+            <div class="segmented segmented-two" id="setupRatiosChoice">
+              <button type="button" data-setup-ratios="yes" data-i18n="knowRatiosYes">清楚</button>
+              <button type="button" class="active" data-setup-ratios="no" data-i18n="knowRatiosNo">不清楚</button>
+            </div>
+            <small data-i18n="knowRatiosHelp">用来判断哪些属于冲动消费</small>
+          </div>
+        </div>
+        <button class="button button-primary button-wide" id="finishSetup" type="submit" data-i18n="startUsing">开始记账</button>
+        <button class="button button-quiet button-wide" id="skipSetup" type="button" data-i18n="skip">暂时跳过</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="bean-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <p class="brand-kicker">ZHANGDOU</p>
+          <h1 data-i18n="appName">账豆</h1>
+        </div>
+      </div>
+      <div class="topbar-status" id="topbarOcrStatus" aria-live="polite">
+        <i></i><span>正在检查识图服务</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active" id="homeView">
+        <div class="month-switcher">
+          <button class="round-control" id="previousMonth" type="button" data-i18n-aria="previousMonth" aria-label="上个月">‹</button>
+          <label>
+            <span data-i18n="overview">总览</span>
+            <strong id="monthLabel">—</strong>
+            <input id="monthPicker" type="month" aria-label="选择月份">
+          </label>
+          <button class="round-control" id="nextMonth" type="button" data-i18n-aria="nextMonth" aria-label="下个月">›</button>
+        </div>
+
+        <article class="total-ticket budget-state-purple" id="totalBudgetCard">
+          <div class="ticket-copy">
+            <span data-i18n="monthSpent">本月支出</span>
+            <div class="total-amount"><small id="currencyMark">HK$</small><strong id="monthTotal">0.00</strong></div>
+            <div class="total-foot">
+              <span id="budgetRemaining">—</span>
+              <span id="budgetRatio">—</span>
+            </div>
+          </div>
+          <div class="ticket-stub">
+            <span data-i18n="totalBudget">本月总预算</span>
+            <strong id="totalBudget">—</strong>
+            <div class="ticket-bar"><i id="totalBudgetBar"></i></div>
+          </div>
+        </article>
+
+        <div class="pulse-grid" id="pulseGrid">
+          <article class="pulse-card impulse-pulse">
+            <div class="pulse-top">
+              <span data-i18n="impulseIndex">冲动消费指数</span>
+              <strong id="impulseScore">—</strong>
+            </div>
+            <div class="pulse-track"><i id="impulseTrack"></i></div>
+            <small id="impulseLabel">—</small>
+          </article>
+          <article class="pulse-card">
+            <span data-i18n="impulseAmount">冲动金额</span>
+            <strong id="impulseAmount">—</strong>
+            <small id="impulseCount">—</small>
+          </article>
+        </div>
+
+        <section class="savings-card" id="savingsCard">
+          <svg class="piggy-illustration" viewBox="0 0 120 100" aria-hidden="true"><use href="#piggyBank"></use></svg>
+          <div class="section-heading">
+            <div>
+              <h2 id="savingsCardTitle">心愿存钱罐</h2>
+              <p id="savingsSubtitle">—</p>
+            </div>
+            <button class="text-action" type="button" data-open-view="savingsView" data-i18n="savingsEdit">管理</button>
+          </div>
+          <div class="savings-body">
+            <div class="savings-meta">
+              <span data-i18n="savingsSavedLabel">已攒</span>
+              <strong id="savingsAmount">—</strong>
+            </div>
+            <div class="savings-track"><i id="savingsBar"></i></div>
+            <div class="savings-foot">
+              <span id="savingsPercent">—</span>
+              <span id="savingsTargetText">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="categories">类别预算</h2>
+              <p id="categorySummary">—</p>
+            </div>
+          </div>
+          <div class="category-stack" id="categoryCards"></div>
+        </section>
+
+        <section class="content-section advice-section">
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="suggestion">本月建议</h2>
+              <p id="suggestionTotal">—</p>
+            </div>
+          </div>
+          <div class="advice-list" id="adviceList"></div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <h2 data-i18n="recent">最近记录</h2>
+            <button class="text-action" type="button" data-open-view="entry" data-i18n="add">记账</button>
+          </div>
+          <div class="transaction-list" id="recentList"></div>
+        </section>
+      </section>
+
+      <section class="view" id="trendsView">
+        <div class="page-heading">
+          <h2 data-i18n="trends">趋势</h2>
+        </div>
+        <div class="month-switcher">
+          <button class="round-control" id="previousTrendMonth" type="button" data-i18n-aria="previousMonth" aria-label="上个月">‹</button>
+          <label>
+            <span data-i18n="trendMonth">月份</span>
+            <strong id="trendMonthLabel">—</strong>
+            <input id="trendMonthPicker" type="month" aria-label="选择月份">
+          </label>
+          <button class="round-control" id="nextTrendMonth" type="button" data-i18n-aria="nextMonth" aria-label="下个月">›</button>
+        </div>
+        <div class="segmented" id="periodSelector">
+          <button class="active" type="button" data-period="day" data-i18n="periodDay">一天</button>
+          <button type="button" data-period="week" data-i18n="periodWeek">一周</button>
+          <button type="button" data-period="month" data-i18n="periodMonth">一个月</button>
+          <button type="button" data-period="year" data-i18n="periodYear">一年</button>
+        </div>
+
+        <section class="chart-card">
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="spendingComposition">消费组成</h2>
+              <p id="pieRangeLabel">—</p>
+            </div>
+            <strong id="pieTotal">—</strong>
+          </div>
+          <div class="chart-layout">
+            <svg id="spendingPie" class="donut-chart" role="img" aria-label="消费类别饼图"></svg>
+            <div class="chart-legend" id="spendingPieLegend"></div>
+          </div>
+        </section>
+
+        <section class="chart-card">
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="spendingTrend">消费走势</h2>
+              <p data-i18n="spendingTrend">消费走势</p>
+            </div>
+            <strong id="trendTotal">—</strong>
+          </div>
+          <svg id="spendingLine" class="line-chart" role="img" aria-label="消费走势折线图"></svg>
+        </section>
+
+        <section class="chart-card">
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="impulseTrend">冲动消费指数走势</h2>
+              <p id="impulseTrendNote">—</p>
+            </div>
+            <strong id="impulseTrendScore">—</strong>
+          </div>
+          <svg id="impulseLine" class="line-chart" role="img" aria-label="冲动消费指数折线图"></svg>
+        </section>
+
+        <section class="chart-card">
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="impulseShare">冲动消费占比</h2>
+              <p id="impulseShareNote">—</p>
+            </div>
+          </div>
+          <div class="chart-layout">
+            <svg id="impulseSharePie" class="donut-chart" role="img" aria-label="冲动消费占比饼图"></svg>
+            <div class="chart-legend" id="impulseShareLegend"></div>
+          </div>
+        </section>
+
+        <section class="chart-card">
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="impulseByCategory">冲动消费类别</h2>
+              <p id="impulseCategoryNote">—</p>
+            </div>
+          </div>
+          <div class="chart-layout">
+            <svg id="impulseCategoryPie" class="donut-chart" role="img" aria-label="冲动消费类别饼图"></svg>
+            <div class="chart-legend" id="impulseCategoryLegend"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="entryView">
+        <div class="page-heading">
+          <h2 id="entryTitle" data-i18n="addExpense">记一笔消费</h2>
+          <p id="entrySubtitle">—</p>
+        </div>
+        <form class="entry-form" id="entryForm">
+          <label class="amount-input-wrap">
+            <span data-i18n="amount">金额</span>
+            <div><small id="entryCurrency">HK$</small><input id="amountInput" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="0.00"></div>
+          </label>
+          <label class="field-block">
+            <span data-i18n="time">消费时间</span>
+            <input id="dateInput" type="datetime-local" required>
+          </label>
+          <label class="field-block">
+            <span data-i18n="category">消费类别</span>
+            <input id="categoryInput" list="categoryOptions" autocomplete="off" required placeholder="饮食">
+            <datalist id="categoryOptions"></datalist>
+            <small data-i18n="customCategoryPlaceholder">也可以直接输入新类别</small>
+          </label>
+          <label class="field-block">
+            <span data-i18n="channel">消费方式</span>
+            <select id="channelInput"></select>
+          </label>
+          <label class="field-block">
+            <span data-i18n="note">商户或备注</span>
+            <input id="noteInput" type="text" maxlength="80" placeholder="例如：谭仔米线" data-i18n-placeholder="notePlaceholder">
+          </label>
+          <div class="form-actions">
+            <button class="button button-primary button-wide" id="saveTransaction" type="submit" data-i18n="save">保存</button>
+            <button class="button button-quiet" id="cancelEdit" type="button" data-i18n="cancel" hidden>取消</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="view" id="scanView">
+        <div class="page-heading">
+          <h2 data-i18n="uploadTitle">上传截图或小票</h2>
+          <p data-i18n="uploadHelp">支持收据、微信、支付宝和八达通截图。图片先识图，再核对入账。</p>
+        </div>
+
+        <section class="service-card" id="ocrServiceCard">
+          <div class="service-indicator"><i></i></div>
+          <div>
+            <strong id="ocrStatusTitle">正在检查识图服务</strong>
+            <p id="ocrStatusText">—</p>
+          </div>
+          <button class="text-action" id="retryOcrHealth" type="button" data-i18n="retry">重试</button>
+        </section>
+
+        <section class="upload-panel">
+          <div class="image-source-actions">
+            <label class="capture-zone" for="galleryInput">
+              <span class="capture-glyph" aria-hidden="true">▧</span>
+              <strong data-i18n="chooseFiles">从相册选择图片</strong>
+              <small data-i18n="fileSupport">PNG、JPG、HEIC、WebP，最多 15 MB</small>
+              <input id="galleryInput" type="file" accept="image/*" multiple>
+            </label>
+            <label class="camera-action" for="cameraInput">
+              <span aria-hidden="true">◉</span>
+              <strong data-i18n="takePhoto">拍照识别</strong>
+              <input id="cameraInput" type="file" accept="image/*" capture="environment">
+            </label>
+          </div>
+          <div class="file-chip-list" id="imageFileList"></div>
+          <button class="button button-primary button-wide" id="recognizeButton" type="button" disabled data-i18n="recognizeSelected">识别这张图片</button>
+          <div class="process-status" id="ocrProcessStatus" hidden></div>
+        </section>
+
+        <section class="review-panel" id="ocrReviewPanel" hidden>
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="reviewTitle">核对识别结果</h2>
+              <p data-i18n="reviewHelp">金额和时间可能识别有误，确认后再入账。</p>
+            </div>
+            <span class="count-pill" id="ocrReviewCount">0</span>
+          </div>
+          <div id="ocrCandidates" class="candidate-list"></div>
+          <details class="raw-text-panel">
+            <summary data-i18n="rawText">原始识别文字</summary>
+            <pre id="ocrRawText"></pre>
+          </details>
+          <button class="button button-primary button-wide" id="importOcrButton" type="button" data-i18n="importSelected">确认导入勾选项目</button>
+        </section>
+
+        <section class="upload-panel bill-panel">
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="billImport">导入账单文件</h2>
+              <p data-i18n="billSupport">支持 CSV、TXT、PDF、Excel</p>
+            </div>
+          </div>
+          <label class="file-button" for="billInput">
+            <span data-i18n="chooseBill">选择账单文件</span>
+            <input id="billInput" type="file">
+          </label>
+          <div class="process-status" id="billProcessStatus" hidden></div>
+        </section>
+
+        <section class="review-panel" id="billReviewPanel" hidden>
+          <div class="section-heading">
+            <div>
+              <h2 data-i18n="reviewTitle">核对识别结果</h2>
+              <p id="billReviewNote">—</p>
+            </div>
+          </div>
+          <div id="billCandidates" class="candidate-list"></div>
+          <button class="button button-primary button-wide" id="importBillButton" type="button" data-i18n="importSelected">确认导入勾选项目</button>
+        </section>
+      </section>
+
+      <section class="view" id="savingsView">
+        <div class="page-heading">
+          <h2 data-i18n="savingsTitle">心愿存钱罐</h2>
+          <p data-i18n="savingsPageSubtitle">写下心愿，慢慢攒满它</p>
+        </div>
+        <svg class="piggy-illustration piggy-illustration-lg" viewBox="0 0 120 100" aria-hidden="true"><use href="#piggyBank"></use></svg>
+        <form class="settings-panel" id="depositForm">
+          <div class="section-heading">
+            <h2 data-i18n="depositTitle">存钱</h2>
+          </div>
+          <label class="field-block">
+            <span data-i18n="depositAmount">存钱金额</span>
+            <input id="depositAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
+          </label>
+          <div class="field-block">
+            <span data-i18n="depositSourceQuestion">这笔钱是从本月总预算里出的吗？</span>
+            <div class="segmented segmented-two" id="depositSourceChoice">
+              <button type="button" data-deposit-source="yes" data-i18n="yes">是</button>
+              <button type="button" class="active" data-deposit-source="no" data-i18n="no">不是</button>
+            </div>
+          </div>
+          <button class="button button-primary button-wide" id="depositButton" type="submit" data-i18n="depositAction">存进去</button>
+        </form>
+        <form class="settings-panel" id="savingsForm">
+          <div class="section-heading">
+            <span data-i18n="savingsSavedLabel">已攒</span>
+            <span id="savingsSettingsPercent">—</span>
+          </div>
+          <label class="field-block">
+            <span data-i18n="savingsGoalName">储蓄目的</span>
+            <input id="settingsSavingsGoal" type="text" maxlength="40" data-i18n-placeholder="savingsGoalPlaceholder" placeholder="例如：买相机">
+          </label>
+          <label class="field-block">
+            <span data-i18n="savingsTarget">目标储蓄金额</span>
+            <input id="settingsSavingsTarget" type="number" min="0" step="0.01" inputmode="decimal" placeholder="10000">
+          </label>
+          <label class="field-block">
+            <span data-i18n="savingsSaved">已攒金额</span>
+            <input id="settingsSavingsSaved" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
+          </label>
+          <label class="field-block">
+            <span data-i18n="withdrawAmount">取钱金额</span>
+            <input id="withdrawAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0">
+          </label>
+          <button class="button button-quiet button-wide" id="withdrawButton" type="button" data-i18n="withdrawAction">取出来</button>
+          <button class="button button-primary button-wide" type="submit" data-i18n="saveSavings">保存心愿</button>
+          <button class="button button-quiet button-wide" type="button" data-open-view="home" data-i18n="savingsBack">返回总览</button>
+        </form>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="page-heading">
+          <h2 data-i18n="settings">设置</h2>
+          <p data-i18n="localDataNote">账本只保存在这台设备。识图时图片会发送到账豆识图服务，不长期保存。</p>
+        </div>
+
+        <form class="settings-panel" id="budgetForm">
+          <div class="section-heading">
+            <h2 data-i18n="budgetSettings">预算设置</h2>
+            <span id="budgetRatioTotal">—</span>
+          </div>
+          <label class="field-block">
+            <span data-i18n="totalBudgetLabel">月度总预算</span>
+            <input id="settingsTotalBudget" type="number" min="0" step="0.01">
+          </label>
+          <div class="ratio-list" id="budgetRatioInputs"></div>
+          <button class="button button-primary button-wide" type="submit" data-i18n="saveBudget">保存预算</button>
+        </form>
+
+        <section class="settings-panel">
+          <div class="section-heading">
+            <h2 data-i18n="exchangeRateSetting">汇率换算</h2>
+          </div>
+          <div class="exchange-rate-row">
+            <span id="exchangeRateLabel">1 CNY =</span>
+            <input id="exchangeRateInput" type="number" min="0.0001" step="0.0001" inputmode="decimal" placeholder="1.0800">
+            <span id="exchangeRateSuffix">HKD</span>
+          </div>
+          <button class="button button-quiet button-wide" id="saveExchangeRate" type="button" data-i18n="save">保存</button>
+        </section>
+
+        <section class="settings-panel">
+          <div class="section-heading">
+            <h2 data-i18n="languageSetting">语言</h2>
+          </div>
+          <div class="segmented" id="languageSettings">
+            <button type="button" data-language="zh">中文</button>
+            <button type="button" data-language="en">English</button>
+          </div>
+        </section>
+
+        <section class="settings-panel">
+          <div class="section-heading">
+            <h2 data-i18n="impulseSetting">记录冲动消费</h2>
+          </div>
+          <div class="segmented" id="impulseSettings">
+            <button type="button" data-impulse="on" data-i18n="impulseOn">开启</button>
+            <button type="button" data-impulse="off" data-i18n="impulseOff">关闭</button>
+          </div>
+          <small id="impulseSettingsHint" hidden></small>
+        </section>
+
+        <section class="settings-panel">
+          <div class="section-heading">
+            <h2 data-i18n="ocrSettings">识图连接</h2>
+          </div>
+          <label class="field-block">
+            <span id="ocrTokenLabel" data-i18n="ocrTokenLabel">识图访问码</span>
+            <input id="ocrTokenInput" type="password" autocomplete="off" data-i18n-placeholder="ocrTokenPlaceholder" placeholder="邀请试用时填写">
+          </label>
+          <button class="button button-quiet button-wide" id="saveOcrToken" type="button" data-i18n="save">保存</button>
+        </section>
+
+        <section class="settings-panel">
+          <div class="section-heading">
+            <h2 data-i18n="categorySettings">类别管理</h2>
+          </div>
+          <div class="manage-list" id="categoryManageList"></div>
+          <div class="inline-form">
+            <input id="newCategoryName" type="text" placeholder="新增类别" data-i18n-placeholder="newCategory">
+            <button class="button button-quiet" id="addCategoryButton" type="button" data-i18n="add">添加</button>
+          </div>
+        </section>
+
+        <section class="settings-panel">
+          <div class="section-heading">
+            <h2 data-i18n="channelSettings">消费方式管理</h2>
+          </div>
+          <div class="manage-list" id="channelManageList"></div>
+          <div class="inline-form">
+            <input id="newChannelName" type="text" placeholder="新增消费方式" data-i18n-placeholder="newChannel">
+            <select id="newChannelType">
+              <option value="online" data-i18n="typeOnline">网购</option>
+              <option value="offline" data-i18n="typeOffline">线下</option>
+            </select>
+          </div>
+          <button class="button button-quiet button-wide" id="addChannelButton" type="button" data-i18n="addChannel">添加消费方式</button>
+        </section>
+
+        <section class="settings-panel">
+          <div class="section-heading">
+            <h2 data-i18n="dataSettings">数据与备份</h2>
+          </div>
+          <div class="settings-actions">
+            <button class="button button-quiet" id="exportBackup" type="button" data-i18n="exportBackup">导出备份</button>
+            <label class="button button-quiet file-button-inline" for="restoreInput">
+              <span data-i18n="restoreBackup">恢复备份</span>
+              <input id="restoreInput" type="file" accept=".json,application/json">
+            </label>
+            <button class="button button-quiet" id="restartOnboarding" type="button" data-i18n="restartOnboarding">重新开始引导</button>
+            <button class="button button-danger" id="clearData" type="button" data-i18n="clearData">清空所有记录</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="主导航">
+      <button class="tab active" type="button" data-view="homeView">
+        <span>⌂</span><small data-i18n="overview">总览</small>
+      </button>
+      <button class="tab" type="button" data-view="trendsView">
+        <span>⌁</span><small data-i18n="trends">趋势</small>
+      </button>
+      <button class="tab tab-add" type="button" data-view="entryView">
+        <span>＋</span><small data-i18n="add">记账</small>
+      </button>
+      <button class="tab" type="button" data-view="scanView">
+        <span>▣</span><small data-i18n="recognize">识图</small>
+      </button>
+      <button class="tab" type="button" data-view="settingsView">
+        <span>☷</span><small data-i18n="settings">设置</small>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="budgetAlert" hidden>
+    <section class="alert-dialog" role="dialog" aria-modal="true" aria-labelledby="budgetAlertTitle">
+      <div class="alert-symbol">!</div>
+      <h2 id="budgetAlertTitle" data-i18n="halfAlertTitle">预算已使用一半</h2>
+      <div id="budgetAlertBody"></div>
+      <button class="button button-primary button-wide" id="dismissBudgetAlert" type="button" data-i18n="understood">知道了</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
